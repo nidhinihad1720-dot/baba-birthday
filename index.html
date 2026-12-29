@@ -636,6 +636,11 @@ $('#hbd').classList.add('show');
 $('#hbd').addEventListener('click', () => {
 goTo('#p5');
 });
+  document.querySelectorAll('img').forEach(img => {
+  img.src = img.src.replace(/\.PNG/g, '.png').replace(/\.JPG/g, '.jpg');
+});
+const bg = document.querySelector('#p5 .photo');
+if (bg) bg.style.backgroundImage = "url('baba-bridge.png')";
 </script>
 </body>
 </html>
