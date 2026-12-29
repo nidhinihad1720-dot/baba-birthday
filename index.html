@@ -585,22 +585,30 @@ splash.classList.remove('go', 'fade');
 });
 // ---------- PAGE 3 card flip ----------
 let cardFlipped = false;
-let afterFlipShown = false;
+let photoStageDone = false;
+
 $('#card').addEventListener('click', async () => {
-if (!cardFlipped) {
-cardFlipped = true;
-$('#card').classList.add('flipped');
-$('#flipHint').classList.add('gone');
-await wait(1000);
-return;
-}
-if (cardFlipped && !afterFlipShown) {
-afterFlipShown = true;
-await wait(500);
-$('#card').classList.add('hide');
-await wait(900);
-showRibbon();
-}
+  if (cardFlipped) return;
+  cardFlipped = true;
+  $('#card').classList.add('flipped');
+  $('#flipHint').classList.add('gone');
+  await wait(900);
+  // show the Baba + Dadabhai photo FIRST
+  $('#memPhotoStage').classList.add('show');
+  $('#card').style.visibility = 'hidden';
+});
+
+$('#memPhotoStage').addEventListener('click', async () => {
+  if (photoStageDone) return;
+  photoStageDone = true;
+  $('#memPhotoStage').classList.remove('show');
+  await wait(900);
+  // now show the quote + camera card
+  $('#card').style.visibility = 'visible';
+  await wait(2200);
+  $('#card').classList.add('hide');
+  await wait(900);
+  showRibbon();
 });
 // ---------- Ribbon ----------
 function showRibbon() {
